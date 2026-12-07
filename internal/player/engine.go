@@ -74,16 +74,16 @@ func mpvArgs(goos, pipePath, ytDlpPath string) []string {
 	return args
 }
 
+func mpvPipePath(goos, pipeName string) string {
+	if goos == "windows" {
+		return fmt.Sprintf("\\\\.\\pipe\\%s", pipeName)
+	}
+	return "/tmp/" + pipeName
+}
+
 func NewEngine(pipeName string, ytDlpPath string) (*Engine, error) {
 	binary := getMPVBinary()
-
-	var pipePath string
-	if runtime.GOOS == "windows" {
-		pipePath = fmt.Sprintf("\\\\.\\pipe\\%s", pipeName)
-	} else {
-		pipePath = "/tmp/" + pipeName
-	}
-
+	pipePath := mpvPipePath(runtime.GOOS, pipeName)
 	args := mpvArgs(runtime.GOOS, pipePath, ytDlpPath)
 
 	cmd := exec.Command(binary, args...)
