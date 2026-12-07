@@ -16,6 +16,16 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 )
 
+const (
+	ytDlpURLWindows = "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe"
+	ytDlpURLMac     = "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_macos"
+	ytDlpDefaultURL = "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp"
+
+	mpvInstallLinux   = "sudo apt install mpv (ou l'équivalent pour ta distro)"
+	mpvInstallWindows = "winget install mpv-player.mpv"
+	mpvInstallMac     = "brew install mpv"
+)
+
 func ytDlpName() string {
 	if runtime.GOOS == "windows" {
 		return "yt-dlp.exe"
@@ -26,11 +36,11 @@ func ytDlpName() string {
 func ytDlpURL() string {
 	switch runtime.GOOS {
 	case "windows":
-		return "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe"
+		return ytDlpURLWindows
 	case "darwin":
-		return "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_macos"
+		return ytDlpURLMac
 	default:
-		return "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp"
+		return ytDlpDefaultURL
 	}
 }
 
@@ -107,11 +117,11 @@ func ensureYtDlp() (string, error) {
 func mpvInstallHint() string {
 	switch runtime.GOOS {
 	case "windows":
-		return "winget install mpv-player.mpv"
+		return mpvInstallWindows
 	case "darwin":
-		return "brew install mpv"
+		return mpvInstallMac
 	default:
-		return "sudo apt install mpv   (ou l'équivalent pour ta distro)"
+		return mpvInstallLinux
 	}
 }
 
