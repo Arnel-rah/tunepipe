@@ -46,16 +46,7 @@ func getMPVBinary() string {
 	return "mpv"
 }
 
-func NewEngine(pipeName string, ytDlpPath string) (*Engine, error) {
-	binary := getMPVBinary()
-
-	var pipePath string
-	if runtime.GOOS == "windows" {
-		pipePath = fmt.Sprintf("\\\\.\\pipe\\%s", pipeName)
-	} else {
-		pipePath = "/tmp/" + pipeName
-	}
-
+func mpvArgs(goos, pipePath, ytDlpPath string) []string {
 	args := []string{
 		"--idle",
 		"--no-video",
@@ -71,7 +62,7 @@ func NewEngine(pipeName string, ytDlpPath string) (*Engine, error) {
 		"--demuxer-max-back-bytes=1MiB",
 		"--demuxer-readahead-secs=20",
 	}
-	if runtime.GOOS == "linux" {
+	if goos == "linux" {
 		args = append(args, "--ao=pipewire")
 	} else {
 		args = append(args, "--ao=auto")
@@ -80,6 +71,20 @@ func NewEngine(pipeName string, ytDlpPath string) (*Engine, error) {
 	if ytDlpPath != "" {
 		args = append(args, fmt.Sprintf("--script-opts=ytdl_hook-ytdl_path=%s", ytDlpPath))
 	}
+	return args
+}
+
+func NewEngine(pipeName string, ytDlpPath string) (*Engine, error) {
+	binary := getMPVBinary()
+
+	var pipePath string
+	if runtime.GOOS == "windows" {
+		pipePath = fmt.Sprintf("\\\\.\\pipe\\%s", pipeName)
+	} else {
+		pipePath = "/tmp/" + pipeName
+	}
+
+	args := mpvArgs(runtime.GOOS, pipePath, ytDlpPath)
 
 	cmd := exec.Command(binary, args...)
 
