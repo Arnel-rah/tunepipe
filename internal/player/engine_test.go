@@ -31,3 +31,22 @@ func TestMPVArgsUsePlatformAudioOutput(t *testing.T) {
 		})
 	}
 }
+
+func TestMPVPipePathUsesPlatformFormat(t *testing.T) {
+	tests := []struct {
+		name     string
+		goos     string
+		expected string
+	}{
+		{name: "windows", goos: "windows", expected: `\\.\pipe\tunepipe-mpv`},
+		{name: "unix", goos: "linux", expected: "/tmp/tunepipe-mpv"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := mpvPipePath(tt.goos, "tunepipe-mpv"); got != tt.expected {
+				t.Fatalf("mpvPipePath() = %q, want %q", got, tt.expected)
+			}
+		})
+	}
+}
