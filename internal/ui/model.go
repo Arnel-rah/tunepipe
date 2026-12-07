@@ -91,7 +91,7 @@ type Model struct {
 
 func NewModel(engine *player.Engine) Model {
 	ti := textinput.New()
-	ti.Placeholder = "search for a song..."
+	ti.Placeholder = "SEARCH FOR A SONG..."
 	ti.CharLimit = 156
 	ti.Prompt = ""
 	ti.TextStyle = lipgloss.NewStyle().Foreground(TextColor)

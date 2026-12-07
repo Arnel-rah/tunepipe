@@ -10,9 +10,9 @@ import (
 func renderHeader(m Model, width int) string {
 	brand := lipgloss.JoinHorizontal(
 		lipgloss.Left,
-		LogoStyle.Render("◆ TUNEPIPE"),
+		LogoStyle.Render("[ TUNEPIPE ]"),
 		"  ",
-		HeaderSubtitleStyle.Render("AUDIO PLAYER"),
+		HeaderSubtitleStyle.Render("ANALOG AUDIO"),
 	)
 
 	var stats string

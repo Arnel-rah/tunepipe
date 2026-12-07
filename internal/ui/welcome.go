@@ -19,17 +19,17 @@ func renderWelcome(m Model, width int) string {
 	title := lipgloss.NewStyle().
 		Foreground(PrimaryPink).
 		Bold(true).
-		Render("♪ TunePipe")
+		Render("[ TUNEPIPE ]")
 
 	subtitle := lipgloss.NewStyle().
 		Foreground(TextDimColor).
 		Italic(true).
-		Render("Terminal audio player")
+		Render("RETRO AUDIO TERMINAL")
 
 	searchHint := lipgloss.NewStyle().
 		Foreground(Amber).
 		Bold(true).
-		Render("Press / to start searching")
+		Render("PRESS / TO SEARCH")
 
 	type shortcut struct {
 		key  string
@@ -62,7 +62,7 @@ func renderWelcome(m Model, width int) string {
 	shortcutsBlock := lipgloss.JoinVertical(lipgloss.Left, shortcutsLines...)
 
 	shortcutsBox := lipgloss.NewStyle().
-		Border(lipgloss.RoundedBorder()).
+		Border(lipgloss.NormalBorder()).
 		BorderForeground(TextDimColor).
 		Padding(1, 3).
 		Render(shortcutsBlock)
